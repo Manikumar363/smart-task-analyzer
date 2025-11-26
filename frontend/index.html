@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Task Analyzer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Smart Task Analyzer</h1>
+      <p>Analyze, score, and prioritize your tasks intelligently.</p>
+    </header>
+
+    <main>
+      <section class="input-section">
+        <div class="card">
+          <h2>Add Task</h2>
+          <form id="task-form">
+            <div class="field-row">
+              <label>Title</label>
+              <input type="text" id="title" required />
+            </div>
+            <div class="field-row">
+              <label>Due Date</label>
+              <input type="date" id="due_date" />
+            </div>
+            <div class="field-row">
+              <label>Estimated Hours</label>
+              <input type="number" id="estimated_hours" min="0" step="0.25" />
+            </div>
+            <div class="field-row">
+              <label>Importance (1–10)</label>
+              <input type="number" id="importance" min="1" max="10" />
+            </div>
+            <div class="field-row">
+              <label>Dependencies (comma-separated IDs)</label>
+              <input type="text" id="dependencies" placeholder="e.g. 1,2,3" />
+            </div>
+            <button type="submit">Add to List</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Bulk Input (JSON)</h2>
+          <textarea id="bulk-json" rows="10" placeholder='[
+  {"id": "1", "title": "Task A", "due_date": "2025-12-01", "estimated_hours": 2, "importance": 8, "dependencies": []}
+]'></textarea>
+        </div>
+      </section>
+
+      <section class="controls card">
+        <div class="field-row">
+          <label for="strategy">Sorting Strategy</label>
+          <select id="strategy">
+            <option value="smart">Smart Balance</option>
+            <option value="fastest">Fastest Wins</option>
+            <option value="impact">High Impact</option>
+            <option value="deadline">Deadline Driven</option>
+          </select>
+        </div>
+        <div class="buttons">
+          <button id="analyze-btn">Analyze Tasks</button>
+          <button id="suggest-btn" class="secondary">Get Top Suggestions</button>
+        </div>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="output-section card">
+        <h2>Analysis Results</h2>
+        <div id="results"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
